@@ -1,0 +1,41 @@
+{% extends 'base.html' %}
+
+{% block title %}About Us - Xpandir Agency{% endblock %}
+
+{% block content %}
+<section class="py-5 bg-primary text-white">
+    <div class="container">
+        <h1 class="fw-bold">About Us</h1>
+        <p class="lead mb-0">Learn more about our mission and values</p>
+    </div>
+</section>
+
+<section class="py-5">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-8">
+                {% if page %}
+                <div class="content">
+                    {{ page.content|safe }}
+                </div>
+                {% else %}
+                <h2 class="fw-bold mb-4">Our Story</h2>
+                <p class="lead">Xpandir was founded with a vision to bridge the gap between global brands and APAC consumers.</p>
+                <p>With extensive experience in the APAC market, our team understands the unique challenges and opportunities that come with expanding into this dynamic region. We combine local expertise with global best practices to deliver results-driven marketing strategies.</p>
+
+                <h3 class="fw-bold mt-5 mb-3">Our Mission</h3>
+                <p>To empower global brands to successfully navigate and thrive in the APAC market through strategic, culturally-aware digital marketing solutions.</p>
+
+                <h3 class="fw-bold mt-5 mb-3">Our Values</h3>
+                <ul class="list-unstyled">
+                    <li class="mb-3"><strong>Local Expertise:</strong> Deep understanding of each market's unique characteristics</li>
+                    <li class="mb-3"><strong>Innovation:</strong> Staying ahead with the latest marketing trends and technologies</li>
+                    <li class="mb-3"><strong>Results-Driven:</strong> Focus on measurable outcomes and ROI</li>
+                    <li class="mb-3"><strong>Partnership:</strong> Building long-term relationships with our clients</li>
+                </ul>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

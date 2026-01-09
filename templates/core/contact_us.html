@@ -1,0 +1,94 @@
+{% extends 'base.html' %}
+
+{% block title %}Contact Us - Xpandir Agency{% endblock %}
+
+{% block content %}
+<section class="py-5 bg-primary text-white">
+    <div class="container">
+        <h1 class="fw-bold">Contact Us</h1>
+        <p class="lead mb-0">Get in touch with our team</p>
+    </div>
+</section>
+
+<section class="py-5">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-6 mb-4 mb-lg-0">
+                <h2 class="fw-bold mb-4">Let's Start a Conversation</h2>
+                {% if page and page.content %}
+                <div class="mb-4">
+                    {{ page.content|safe }}
+                </div>
+                {% else %}
+                <p class="text-muted mb-4">Ready to expand your brand across APAC? We're here to help. Fill out the form and our team will get back to you within 24 hours.</p>
+                {% endif %}
+
+                <div class="mb-4">
+                    <h5 class="fw-bold">What to expect:</h5>
+                    <ul class="text-muted">
+                        <li>A response within 24 business hours</li>
+                        <li>A consultation call to understand your needs</li>
+                        <li>Custom recommendations for your APAC strategy</li>
+                    </ul>
+                </div>
+
+                <div class="card border-0 bg-light">
+                    <div class="card-body">
+                        <h6 class="fw-bold mb-3">Our Office</h6>
+                        <p class="mb-1"><i class="bi bi-geo-alt me-2"></i>Seoul, South Korea</p>
+                        <p class="mb-0"><i class="bi bi-envelope me-2"></i>hello@xpandir.com</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-6">
+                <div class="card border-0 shadow">
+                    <div class="card-body p-4">
+                        <h4 class="card-title fw-bold mb-4">Send us a message</h4>
+                        <form method="post" novalidate>
+                            {% csrf_token %}
+
+                            <div class="mb-3">
+                                <label for="id_name" class="form-label">Name <span class="text-danger">*</span></label>
+                                {{ form.name }}
+                                {% if form.name.errors %}
+                                <div class="text-danger small">{{ form.name.errors.0 }}</div>
+                                {% endif %}
+                            </div>
+
+                            <div class="mb-3">
+                                <label for="id_email" class="form-label">Email <span class="text-danger">*</span></label>
+                                {{ form.email }}
+                                {% if form.email.errors %}
+                                <div class="text-danger small">{{ form.email.errors.0 }}</div>
+                                {% endif %}
+                            </div>
+
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label for="id_company" class="form-label">Company</label>
+                                    {{ form.company }}
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label for="id_phone" class="form-label">Phone</label>
+                                    {{ form.phone }}
+                                </div>
+                            </div>
+
+                            <div class="mb-4">
+                                <label for="id_message" class="form-label">Message <span class="text-danger">*</span></label>
+                                {{ form.message }}
+                                {% if form.message.errors %}
+                                <div class="text-danger small">{{ form.message.errors.0 }}</div>
+                                {% endif %}
+                            </div>
+
+                            <button type="submit" class="btn btn-primary btn-lg w-100">Send Message</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

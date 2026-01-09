@@ -1,0 +1,55 @@
+{% extends 'base.html' %}
+
+{% block title %}Co-Founders - Xpandir Agency{% endblock %}
+
+{% block content %}
+<section class="py-5 bg-primary text-white">
+    <div class="container">
+        <h1 class="fw-bold">Our Co-Founders</h1>
+        <p class="lead mb-0">Meet the leaders driving your APAC success</p>
+    </div>
+</section>
+
+<section class="py-5">
+    <div class="container">
+        <div class="row g-5">
+            {% for person in cofounders %}
+            <div class="col-lg-6">
+                <div class="card border-0 shadow h-100">
+                    <div class="card-body p-5">
+                        <div class="text-center mb-4">
+                            {% if person.photo %}
+                            <img src="{{ person.photo.url }}" alt="{{ person.display_name }}" class="rounded-circle mb-3" style="width: 150px; height: 150px; object-fit: cover;">
+                            {% else %}
+                            <div class="bg-primary rounded-circle d-inline-flex align-items-center justify-content-center mb-3" style="width: 150px; height: 150px;">
+                                <i class="bi bi-person-fill text-white display-3"></i>
+                            </div>
+                            {% endif %}
+                            <h3 class="card-title">{{ person.display_name }}</h3>
+                            <p class="text-primary fw-bold">{{ person.title }}</p>
+                        </div>
+                        <p class="card-text">{{ person.bio|linebreaks }}</p>
+                        <div class="mt-4">
+                            {% if person.linkedin_url %}
+                            <a href="{{ person.linkedin_url }}" target="_blank" class="btn btn-outline-primary me-2">
+                                <i class="bi bi-linkedin"></i> LinkedIn
+                            </a>
+                            {% endif %}
+                            {% if person.email %}
+                            <a href="mailto:{{ person.email }}" class="btn btn-outline-secondary">
+                                <i class="bi bi-envelope"></i> Email
+                            </a>
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {% empty %}
+            <div class="col-12 text-center">
+                <p class="text-muted">Co-founder information coming soon.</p>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endblock %}

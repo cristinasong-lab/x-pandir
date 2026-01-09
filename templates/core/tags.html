@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+
+{% block title %}Tags - Xpandir Agency{% endblock %}
+
+{% block content %}
+<section class="py-5 bg-primary text-white">
+    <div class="container">
+        <h1 class="fw-bold">Tags</h1>
+        <p class="lead mb-0">Browse content by topic</p>
+    </div>
+</section>
+
+<section class="py-5">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-8 mx-auto">
+                {% if tags %}
+                <div class="d-flex flex-wrap gap-2">
+                    {% for tag in tags %}
+                    <a href="{% url 'core:tag_detail' tag.slug %}" class="btn btn-outline-primary">
+                        {{ tag.name }}
+                        <span class="badge bg-primary ms-1">{{ tag.posts.count }}</span>
+                    </a>
+                    {% endfor %}
+                </div>
+                {% else %}
+                <p class="text-center text-muted">No tags available yet.</p>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

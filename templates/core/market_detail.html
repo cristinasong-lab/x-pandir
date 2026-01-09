@@ -1,0 +1,88 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ market.name }} Market - Xpandir Agency{% endblock %}
+
+{% block meta_description %}{{ market.meta_description|default:market.summary }}{% endblock %}
+
+{% block content %}
+<section class="py-5 bg-primary text-white">
+    <div class="container">
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb mb-2">
+                <li class="breadcrumb-item"><a href="{% url 'core:markets' %}" class="text-white-50">Markets</a></li>
+                <li class="breadcrumb-item active text-white">{{ market.name }}</li>
+            </ol>
+        </nav>
+        <h1 class="fw-bold">{{ market.name }}</h1>
+        <p class="lead mb-0">{{ market.summary }}</p>
+    </div>
+</section>
+
+{% if market.hero_image %}
+<section class="position-relative" style="height: 300px;">
+    <img src="{{ market.hero_image.url }}" alt="{{ market.name }}" class="w-100 h-100" style="object-fit: cover;">
+</section>
+{% endif %}
+
+<section class="py-5">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-8">
+                <div class="content">
+                    {{ market.content|safe|linebreaks }}
+                </div>
+            </div>
+            <div class="col-lg-4">
+                {% if related_services %}
+                <div class="card border-0 shadow-sm mb-4">
+                    <div class="card-body">
+                        <h5 class="card-title fw-bold">Services in {{ market.name }}</h5>
+                        <ul class="list-unstyled mb-0">
+                            {% for service in related_services %}
+                            <li class="mb-2">
+                                <a href="{% url 'core:service_detail' service.slug %}" class="text-decoration-none">
+                                    <i class="bi bi-arrow-right-circle me-2"></i>{{ service.name }}
+                                </a>
+                            </li>
+                            {% endfor %}
+                        </ul>
+                    </div>
+                </div>
+                {% endif %}
+
+                <div class="card border-0 shadow-sm bg-primary text-white">
+                    <div class="card-body">
+                        <h5 class="card-title fw-bold">Expand to {{ market.name }}</h5>
+                        <p class="card-text">Ready to enter the {{ market.name }} market?</p>
+                        <a href="{% url 'core:contact_us' %}" class="btn btn-light">Contact Us</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+{% if related_posts %}
+<section class="py-5 bg-light">
+    <div class="container">
+        <h2 class="fw-bold mb-4">{{ market.name }} Insights</h2>
+        <div class="row g-4">
+            {% for post in related_posts %}
+            <div class="col-md-4">
+                <div class="card h-100 border-0 shadow-sm">
+                    {% if post.cover_image %}
+                    <img src="{{ post.cover_image.url }}" class="card-img-top" alt="{{ post.title }}" style="height: 180px; object-fit: cover;">
+                    {% endif %}
+                    <div class="card-body">
+                        <h5 class="card-title">{{ post.title }}</h5>
+                        <p class="card-text text-muted small">{{ post.excerpt|truncatewords:15 }}</p>
+                        <a href="{% url 'core:blog_post' post.category.slug post.slug %}" class="btn btn-link p-0">Read More</a>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endif %}
+{% endblock %}

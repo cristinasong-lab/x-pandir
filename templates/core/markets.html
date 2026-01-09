@@ -1,0 +1,47 @@
+{% extends 'base.html' %}
+
+{% block title %}Markets We Serve - Xpandir Agency{% endblock %}
+
+{% block content %}
+<section class="py-5 bg-primary text-white">
+    <div class="container">
+        <h1 class="fw-bold">Markets We Serve</h1>
+        <p class="lead mb-0">Deep local expertise across key APAC regions</p>
+    </div>
+</section>
+
+<section class="py-5">
+    <div class="container">
+        <div class="row g-4">
+            {% for market in markets %}
+            <div class="col-md-6 col-lg-4">
+                <div class="card h-100 border-0 shadow-sm overflow-hidden">
+                    {% if market.hero_image %}
+                    <img src="{{ market.hero_image.url }}" class="card-img-top" alt="{{ market.name }}" style="height: 180px; object-fit: cover;">
+                    {% else %}
+                    <div class="bg-secondary" style="height: 180px;"></div>
+                    {% endif %}
+                    <div class="card-body">
+                        <h4 class="card-title">{{ market.name }}</h4>
+                        <p class="card-text text-muted">{{ market.summary|truncatewords:20 }}</p>
+                        <a href="{% url 'core:market_detail' market.slug %}" class="btn btn-outline-primary">Explore Market</a>
+                    </div>
+                </div>
+            </div>
+            {% empty %}
+            <div class="col-12 text-center">
+                <p class="text-muted">Market information coming soon.</p>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<section class="py-5 bg-light">
+    <div class="container text-center">
+        <h2 class="fw-bold mb-3">Expanding to Other Markets?</h2>
+        <p class="lead mb-4">We're constantly growing our expertise. Contact us to discuss your target markets.</p>
+        <a href="{% url 'core:contact_us' %}" class="btn btn-primary btn-lg">Get in Touch</a>
+    </div>
+</section>
+{% endblock %}

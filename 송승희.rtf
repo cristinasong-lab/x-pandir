@@ -1,0 +1,232 @@
+{\rtf1\ansi\ansicpg1252\cocoartf2761
+\cocoatextscaling0\cocoaplatform0{\fonttbl\f0\fnil\fcharset0 HelveticaNeue;\f1\fnil\fcharset129 AppleSDGothicNeo-Regular;}
+{\colortbl;\red255\green255\blue255;}
+{\*\expandedcolortbl;;}
+\paperw11900\paperh16840\margl1440\margr1440\vieww11520\viewh8400\viewkind0
+\deftab560
+\pard\pardeftab560\slleading20\partightenfactor0
+
+\f0\fs60 \cf0 \uc0\u45208 \u45716  \u54644 \u50808 \u54693  \u47560 \u52992 \u54021  \u50640 \u51060 \u51204 \u49884  \u49324 \u51060 \u53944 \u47484  \u47564 \u46300 \u47140 \u44256 \u54644 . \u50864 \u47532  \u50640 \u51060 \u51204 \u49884 \u45716  \u44544 \u47196 \u48268  \u48652 \u47004 \u46300 \u44032  APAC \u45236  \u44396 \u47588 \u47141 \u51060  \u45458 \u51008  \u44397 \u44032 \u46308 , \u51593  \u54620 \u44397 , \u51068 \u48376 , \u49905 \u44032 \u54260 , \u54861 \u53097 , \u45824 \u47564 , \u54840 \u51452 \u50752  \u45684 \u51656 \u47004 \u46300 \u50640  \u51652 \u52636 \u54616 \u45716 \u45936  \u46020 \u50752 \u51452 \u44256  \u51080 \u50612 . \u48372 \u53685  \u51064 \u54616 \u50864 \u49828  \u48652 \u47004 \u46300 \u50752  \u50640 \u51060 \u51204 \u49884  \u54028 \u53944 \u45320 \u44032  \u51452  \u44256 \u44061 \u52789 \u51060 \u50556 . \u51228 \u44277 \u54616 \u45716  \u49464 \u48512  \u49436 \u48708 \u49828 \u45716  SEO, PPC(\u44160 \u49353 \u44305 \u44256 ), \u49548 \u49500  \u48120 \u46356 \u50612  \u47560 \u52992 \u54021 , \u48148 \u51060 \u47092  \u48143  \u51064 \u54540 \u47336 \u50616 \u49436  \u47560 \u52992 \u54021 , \u53080 \u53584 \u52768  \u54788 \u51648 \u54868 , CRM \u47560 \u52992 \u54021  \u46321 \u51012  \u51080 \u50612 . \u50864 \u47532 \u50752  \u45796 \u47480  \u44221 \u51137  \u50640 \u51060 \u51204 \u49884 \u51032  \u52264 \u48324 \u51216 \u51008  2\u47749 \u51032  \u44277 \u46041 \u45824 \u54364 \u44032  \u44544 \u47196 \u48268  \u49884 \u51109 \u50640 \u49436  \u50612 \u45712  \u51221 \u46020  \u51064 \u51648 \u44032  \u51080 \u45716  \u51216 \u51060 \u44256 , \u51221 \u54805 \u54868 \u46108  \u54056 \u53412 \u51648 \u44032  \u50500 \u45772  \u44033  \u44256 \u44061 \u49324  \u49345 \u54889 \u50640  \u47582 \u45716  \u52964 \u49828 \u52980  \u47560 \u52992 \u54021  \u54056 \u53412 \u51648 \u47484  \u51228 \u50504 \u54644 \u51456 \u45796 \u45716 \u44144 \u50556 . 
+\fs26 \
+\
+[\uc0\u51452 \u50836  \u44592 \u45733 ]\
+- \uc0\u54924 \u49324  \u49548 \u44060 \
+- \uc0\u49436 \u48708 \u49828  \u49548 \u44060 \
+- \uc0\u53440 \u44191  \u47560 \u53011  \u47532 \u49828 \u53944  \u48143  \u49444 \u47749  \
+- \uc0\u48660 \u47196 \u44536  \
+- \uc0\u53468 \u44536 \
+- \uc0\u50672 \u46973 \u54616 \u44592 \
+- terms of use \
+\
+[URL \uc0\u49444 \u44228 ]\
+\uc0\u46020 \u47700 \u51064  (\u54856 )\
+/about \
+/about/us\
+/about/co-founders \
+/about/teams\
+/services\
+/services/seo\
+/services/ppc\
+/services/social-media\
+/services/influencer\
+/services/localization\
+/services/marketing-strategy\
+/markets\
+/markets/south-korea\
+/markets/Japan\
+/markets/singapore\
+/markets/hong-kong\
+/markets/taiwan\
+/markets/anz\
+/markets/more\
+/blog\
+/blog/insights \
+/blog/trends-and-news\
+/blog/case-studies \
+/blog/xpandir-stories \
+/contact-us\
+/terms-of-use\
+\
+[DB \uc0\u49444 \u44228 ] \
+from django.db import models\
+from django.utils.text import slugify\
+\
+\
+class SeoFields(models.Model):\
+    meta_title = models.CharField(max_length=70, blank=True)\
+    meta_description = models.CharField(max_length=160, blank=True)\
+    og_title = models.CharField(max_length=95, blank=True)\
+    og_description = models.CharField(max_length=200, blank=True)\
+    og_image = models.ImageField(upload_to="og/", blank=True, null=True)\
+    canonical_url = models.URLField(blank=True)\
+\
+    class Meta:\
+        abstract = True\
+\
+\
+class PublishFields(models.Model):\
+    STATUS_DRAFT = "draft"\
+    STATUS_PUBLISHED = "published"\
+    STATUS_ARCHIVED = "archived"\
+    STATUS_CHOICES = [\
+        (STATUS_DRAFT, "Draft"),\
+        (STATUS_PUBLISHED, "Published"),\
+        (STATUS_ARCHIVED, "Archived"),\
+    ]\
+    status = models.CharField(max_length=20, choices=STATUS_CHOICES, default=STATUS_DRAFT)\
+    published_at = models.DateTimeField(blank=True, null=True)\
+\
+    class Meta:\
+        abstract = True\
+\
+\
+class StaticPage(SeoFields, PublishFields):\
+    """\
+    /about, /about/us \uc0\u44057 \u51008  '\u44256 \u51221  \u54168 \u51060 \u51648 '\u47484  \u45812 \u45817 .\
+    /contact-us, /terms-of-use \uc0\u46020  \u50668 \u44592 \u47196  \u44288 \u47532 .\
+    """\
+    key = models.CharField(\
+        max_length=50,\
+        unique=True,\
+        help_text="\uc0\u50696 : about, about-us, contact-us, terms-of-use"\
+    )\
+    slug = models.SlugField(max_length=120, unique=True)\
+    title = models.CharField(max_length=200)\
+    content = models.TextField(blank=True)\
+    parent = models.ForeignKey("self", on_delete=models.SET_NULL, null=True, blank=True, related_name="children")\
+    order = models.PositiveIntegerField(default=0)\
+\
+    def save(self, *args, **kwargs):\
+        if not self.slug:\
+            self.slug = slugify(self.key)\
+        super().save(*args, **kwargs)\
+\
+    def __str__(self):\
+        return self.title\
+\
+\
+class Team(models.Model):\
+    """\
+    /about/teams\
+    """\
+    name = models.CharField(max_length=120)\
+    slug = models.SlugField(max_length=120, unique=True)\
+    description = models.TextField(blank=True)\
+    order = models.PositiveIntegerField(default=0)\
+\
+    def __str__(self):\
+        return self.name\
+\
+\
+class Person(SeoFields, PublishFields):\
+    """\
+    /about/co-founders \uc0\u48143  \u54016  \u47716 \u48260  \u44277 \u53685  \u51064 \u47932  \u47784 \u45944 .\
+    """\
+    first_name = models.CharField(max_length=60)\
+    last_name = models.CharField(max_length=60, blank=True)\
+    display_name = models.CharField(max_length=120, help_text="\uc0\u49324 \u51060 \u53944 \u50640  \u45432 \u52636 \u46112  \u51060 \u47492 ")\
+    title = models.CharField(max_length=160, blank=True, help_text="\uc0\u50696 : Co-Founder & SEO Lead")\
+    bio = models.TextField(blank=True)\
+    photo = models.ImageField(upload_to="people/", blank=True, null=True)\
+\
+    email = models.EmailField(blank=True)\
+    linkedin_url = models.URLField(blank=True)\
+    website_url = models.URLField(blank=True)\
+\
+    is_cofounder = models.BooleanField(default=False)\
+    order = models.PositiveIntegerField(default=0)\
+\
+    teams = models.ManyToManyField(Team, through="TeamMembership", related_name="people", blank=True)\
+\
+    def __str__(self):\
+        return self.display_name\
+\
+\
+class TeamMembership(models.Model):\
+    """\
+    Person - Team \uc0\u45796 \u45824 \u45796  \u51473 \u44036 \u53580 \u51060 \u48660  (\u50669 \u54624 /\u51221 \u47148 /\u44592 \u44036  \u46321  \u54869 \u51109  \u44032 \u45733 )\
+    """\
+    person = models.ForeignKey(Person, on_delete=models.CASCADE)\
+    team = models.ForeignKey(Team, on_delete=models.CASCADE)\
+    role_in_team = models.CharField(max_length=120, blank=True, help_text="\uc0\u50696 : SEO Strategist, Copywriter")\
+    order = models.PositiveIntegerField(default=0)\
+\
+    class Meta:\
+        unique_together = [("person", "team")]\
+\
+    def __str__(self):\
+        return f"\{self.person\} @ \{self.team\}"\
+\
+\
+class Market(SeoFields, PublishFields):\
+    """\
+    /markets/south-korea \uc0\u46321 \
+    """\
+    name = models.CharField(max_length=120)\
+    slug = models.SlugField(max_length=120, unique=True)  # south-korea, japan...\
+    summary = models.TextField(blank=True)\
+    content = models.TextField(blank=True)\
+    hero_image = models.ImageField(upload_to="markets/", blank=True, null=True)\
+    order = models.PositiveIntegerField(default=0)\
+\
+    def __str__(self):\
+        return self.name\
+\
+\
+class Service(SeoFields, PublishFields):\
+    """\
+    /services/seo \uc0\u46321 \
+    """\
+    name = models.CharField(max_length=120)\
+    slug = models.SlugField(max_length=120, unique=True)  # seo, ppc...\
+    summary = models.TextField(blank=True)\
+    content = models.TextField(blank=True)\
+    icon = models.ImageField(upload_to="services/icons/", blank=True, null=True)\
+    order = models.PositiveIntegerField(default=0)\
+\
+    markets = models.ManyToManyField(Market, related_name="services", blank=True, help_text="\uc0\u51060  \u49436 \u48708 \u49828 \u44032  \u51228 \u44277 \u46104 \u45716  \u47560 \u53011 \u46308 ")\
+\
+    def __str__(self):\
+        return self.name\
+\
+\
+class BlogCategory(SeoFields, PublishFields):\
+    """\
+    /blog/insights, /blog/case-studies \uc0\u44057 \u51008  \u49465 \u49496 \
+    """\
+    name = models.CharField(max_length=120)\
+    slug = models.SlugField(max_length=120, unique=True)  # insights, trends-and-news...\
+    description = models.TextField(blank=True)\
+    order = models.PositiveIntegerField(default=0)\
+\
+    def __str__(self):\
+        return self.name\
+\
+\
+class BlogPost(SeoFields, PublishFields):\
+    """\
+    /blog/\{category\}/\{post-slug\} \uc0\u54805 \u53468 \u47484  \u44428 \u51109 .\
+    (\uc0\u50836 \u52397  URL\u50640 \u45716  \u44544  \u49345 \u49464  URL\u51060  \u50630 \u51648 \u47564  \u50868 \u50689 \u49345  \u54596 \u50836 \u54616 \u48064 \u47196  \u49444 \u44228 \u50640  \u54252 \u54632 )\
+    """\
+    category = models.ForeignKey(BlogCategory, on_delete=models.PROTECT, related_name="posts")\
+    slug = models.SlugField(max_length=180, unique=True)\
+    title = models.CharField(max_length=220)\
+    excerpt = models.TextField(blank=True)\
+    content = models.TextField()\
+\
+    cover_image = models.ImageField(upload_to="blog/", blank=True, null=True)\
+\
+    authors = models.ManyToManyField(Person, related_name="blog_posts", blank=True)\
+    related_services = models.ManyToManyField(Service, related_name="blog_posts", blank=True)\
+    related_markets = models.ManyToManyField(Market, related_name="blog_posts", blank=True)\
+\
+    created_at = models.DateTimeField(auto_now_add=True)\
+    updated_at = models.DateTimeField(auto_now=True)\
+\
+    def __str__(self):\
+        return self.title\
+\
+Django
+\f1 \'b7\'ce
+\f0  
+\f1 \'b1\'b8\'c7\'f6\'c7\'d8\'c1\'e0}

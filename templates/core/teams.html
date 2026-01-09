@@ -1,0 +1,53 @@
+{% extends 'base.html' %}
+
+{% block title %}Our Teams - Xpandir Agency{% endblock %}
+
+{% block content %}
+<section class="py-5 bg-primary text-white">
+    <div class="container">
+        <h1 class="fw-bold">Our Teams</h1>
+        <p class="lead mb-0">Expert teams delivering excellence across all disciplines</p>
+    </div>
+</section>
+
+<section class="py-5">
+    <div class="container">
+        {% for team in teams %}
+        <div class="mb-5">
+            <h2 class="fw-bold mb-3">{{ team.name }}</h2>
+            {% if team.description %}
+            <p class="text-muted mb-4">{{ team.description }}</p>
+            {% endif %}
+
+            {% if team.people.all %}
+            <div class="row g-4">
+                {% for person in team.people.all %}
+                <div class="col-md-4 col-lg-3">
+                    <div class="card border-0 shadow-sm h-100">
+                        <div class="card-body text-center">
+                            {% if person.photo %}
+                            <img src="{{ person.photo.url }}" alt="{{ person.display_name }}" class="rounded-circle mb-3" style="width: 80px; height: 80px; object-fit: cover;">
+                            {% else %}
+                            <div class="bg-secondary rounded-circle d-inline-flex align-items-center justify-content-center mb-3" style="width: 80px; height: 80px;">
+                                <i class="bi bi-person-fill text-white fs-3"></i>
+                            </div>
+                            {% endif %}
+                            <h6 class="card-title mb-1">{{ person.display_name }}</h6>
+                            <p class="text-muted small mb-0">{{ person.title }}</p>
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+            {% else %}
+            <p class="text-muted">Team members will be announced soon.</p>
+            {% endif %}
+        </div>
+        {% empty %}
+        <div class="text-center">
+            <p class="text-muted">Team information coming soon.</p>
+        </div>
+        {% endfor %}
+    </div>
+</section>
+{% endblock %}

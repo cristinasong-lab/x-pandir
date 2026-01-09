@@ -1,0 +1,180 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Xpandir - APAC Digital Marketing Agency{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="hero-section bg-primary text-white py-5">
+    <div class="container py-5">
+        <div class="row align-items-center">
+            <div class="col-lg-6">
+                <h1 class="display-4 fw-bold mb-4">Expand Your Brand Across APAC</h1>
+                <p class="lead mb-4">We help global brands navigate and succeed in the dynamic APAC markets through strategic digital marketing solutions.</p>
+                <div class="d-flex gap-3">
+                    <a href="{% url 'core:services' %}" class="btn btn-light btn-lg">Our Services</a>
+                    <a href="{% url 'core:contact_us' %}" class="btn btn-outline-light btn-lg">Get in Touch</a>
+                </div>
+            </div>
+            <div class="col-lg-6 text-center">
+                <img src="{% static 'images/hero-image.svg' %}" alt="APAC Marketing" class="img-fluid" style="max-height: 400px;">
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Services Section -->
+<section class="py-5">
+    <div class="container">
+        <div class="text-center mb-5">
+            <h2 class="fw-bold">Our Services</h2>
+            <p class="text-muted">Comprehensive digital marketing solutions for APAC markets</p>
+        </div>
+        <div class="row g-4">
+            {% for service in services %}
+            <div class="col-md-4">
+                <div class="card h-100 border-0 shadow-sm">
+                    <div class="card-body text-center p-4">
+                        {% if service.icon %}
+                        <img src="{{ service.icon.url }}" alt="{{ service.name }}" class="mb-3" style="height: 60px;">
+                        {% else %}
+                        <i class="bi bi-gear-fill text-primary fs-1 mb-3"></i>
+                        {% endif %}
+                        <h5 class="card-title">{{ service.name }}</h5>
+                        <p class="card-text text-muted">{{ service.summary|truncatewords:20 }}</p>
+                        <a href="{% url 'core:service_detail' service.slug %}" class="btn btn-outline-primary">Learn More</a>
+                    </div>
+                </div>
+            </div>
+            {% empty %}
+            <div class="col-12 text-center">
+                <p class="text-muted">Services coming soon.</p>
+            </div>
+            {% endfor %}
+        </div>
+        {% if services %}
+        <div class="text-center mt-4">
+            <a href="{% url 'core:services' %}" class="btn btn-primary">View All Services</a>
+        </div>
+        {% endif %}
+    </div>
+</section>
+
+<!-- Markets Section -->
+<section class="py-5 bg-light">
+    <div class="container">
+        <div class="text-center mb-5">
+            <h2 class="fw-bold">Markets We Serve</h2>
+            <p class="text-muted">Deep local expertise across key APAC regions</p>
+        </div>
+        <div class="row g-4">
+            {% for market in markets %}
+            <div class="col-md-4 col-lg-2">
+                <a href="{% url 'core:market_detail' market.slug %}" class="text-decoration-none">
+                    <div class="card h-100 border-0 shadow-sm text-center">
+                        <div class="card-body">
+                            {% if market.hero_image %}
+                            <img src="{{ market.hero_image.url }}" alt="{{ market.name }}" class="img-fluid mb-2" style="height: 40px;">
+                            {% endif %}
+                            <h6 class="card-title mb-0">{{ market.name }}</h6>
+                        </div>
+                    </div>
+                </a>
+            </div>
+            {% empty %}
+            <div class="col-12 text-center">
+                <p class="text-muted">Market information coming soon.</p>
+            </div>
+            {% endfor %}
+        </div>
+        {% if markets %}
+        <div class="text-center mt-4">
+            <a href="{% url 'core:markets' %}" class="btn btn-primary">Explore All Markets</a>
+        </div>
+        {% endif %}
+    </div>
+</section>
+
+<!-- Co-Founders Section -->
+{% if cofounders %}
+<section class="py-5">
+    <div class="container">
+        <div class="text-center mb-5">
+            <h2 class="fw-bold">Meet Our Co-Founders</h2>
+            <p class="text-muted">Experienced leaders driving your APAC success</p>
+        </div>
+        <div class="row justify-content-center g-4">
+            {% for person in cofounders %}
+            <div class="col-md-5">
+                <div class="card border-0 shadow-sm">
+                    <div class="card-body text-center p-4">
+                        {% if person.photo %}
+                        <img src="{{ person.photo.url }}" alt="{{ person.display_name }}" class="rounded-circle mb-3" style="width: 120px; height: 120px; object-fit: cover;">
+                        {% else %}
+                        <div class="bg-primary rounded-circle d-inline-flex align-items-center justify-content-center mb-3" style="width: 120px; height: 120px;">
+                            <i class="bi bi-person-fill text-white fs-1"></i>
+                        </div>
+                        {% endif %}
+                        <h5 class="card-title">{{ person.display_name }}</h5>
+                        <p class="text-primary mb-2">{{ person.title }}</p>
+                        <p class="card-text text-muted">{{ person.bio|truncatewords:30 }}</p>
+                        {% if person.linkedin_url %}
+                        <a href="{{ person.linkedin_url }}" target="_blank" class="btn btn-outline-primary btn-sm">
+                            <i class="bi bi-linkedin"></i> LinkedIn
+                        </a>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        <div class="text-center mt-4">
+            <a href="{% url 'core:co_founders' %}" class="btn btn-primary">Learn More About Us</a>
+        </div>
+    </div>
+</section>
+{% endif %}
+
+<!-- Blog Section -->
+{% if recent_posts %}
+<section class="py-5 bg-light">
+    <div class="container">
+        <div class="text-center mb-5">
+            <h2 class="fw-bold">Latest Insights</h2>
+            <p class="text-muted">Stay updated with APAC marketing trends</p>
+        </div>
+        <div class="row g-4">
+            {% for post in recent_posts %}
+            <div class="col-md-4">
+                <div class="card h-100 border-0 shadow-sm">
+                    {% if post.cover_image %}
+                    <img src="{{ post.cover_image.url }}" class="card-img-top" alt="{{ post.title }}" style="height: 200px; object-fit: cover;">
+                    {% endif %}
+                    <div class="card-body">
+                        <span class="badge bg-primary mb-2">{{ post.category.name }}</span>
+                        <h5 class="card-title">{{ post.title }}</h5>
+                        <p class="card-text text-muted">{{ post.excerpt|truncatewords:15 }}</p>
+                    </div>
+                    <div class="card-footer bg-transparent border-0">
+                        <a href="{% url 'core:blog_post' post.category.slug post.slug %}" class="btn btn-link p-0">Read More <i class="bi bi-arrow-right"></i></a>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        <div class="text-center mt-4">
+            <a href="{% url 'core:blog' %}" class="btn btn-primary">View All Posts</a>
+        </div>
+    </div>
+</section>
+{% endif %}
+
+<!-- CTA Section -->
+<section class="py-5 bg-primary text-white">
+    <div class="container text-center">
+        <h2 class="fw-bold mb-3">Ready to Expand into APAC?</h2>
+        <p class="lead mb-4">Let's discuss how we can help you succeed in the world's fastest-growing markets.</p>
+        <a href="{% url 'core:contact_us' %}" class="btn btn-light btn-lg">Get Started Today</a>
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,47 @@
+{% extends 'base.html' %}
+
+{% block title %}Our Services - Xpandir Agency{% endblock %}
+
+{% block content %}
+<section class="py-5 bg-primary text-white">
+    <div class="container">
+        <h1 class="fw-bold">Our Services</h1>
+        <p class="lead mb-0">Comprehensive digital marketing solutions for APAC markets</p>
+    </div>
+</section>
+
+<section class="py-5">
+    <div class="container">
+        <div class="row g-4">
+            {% for service in services %}
+            <div class="col-md-6 col-lg-4">
+                <div class="card h-100 border-0 shadow-sm">
+                    <div class="card-body p-4">
+                        {% if service.icon %}
+                        <img src="{{ service.icon.url }}" alt="{{ service.name }}" class="mb-3" style="height: 50px;">
+                        {% else %}
+                        <i class="bi bi-gear-fill text-primary fs-1 mb-3 d-block"></i>
+                        {% endif %}
+                        <h4 class="card-title">{{ service.name }}</h4>
+                        <p class="card-text text-muted">{{ service.summary|truncatewords:25 }}</p>
+                        <a href="{% url 'core:service_detail' service.slug %}" class="btn btn-outline-primary">Learn More</a>
+                    </div>
+                </div>
+            </div>
+            {% empty %}
+            <div class="col-12 text-center">
+                <p class="text-muted">Our services will be listed here soon.</p>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<section class="py-5 bg-light">
+    <div class="container text-center">
+        <h2 class="fw-bold mb-3">Need a Custom Solution?</h2>
+        <p class="lead mb-4">We can create tailored marketing packages to meet your specific needs.</p>
+        <a href="{% url 'core:contact_us' %}" class="btn btn-primary btn-lg">Contact Us</a>
+    </div>
+</section>
+{% endblock %}
